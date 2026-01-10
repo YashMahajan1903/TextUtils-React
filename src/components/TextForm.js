@@ -87,8 +87,8 @@ const clearText = () =>{
 </div>
 <div className="summary-container my-3" >
     <h2>Your text summary</h2>
-    <p>your text has {text.split(" ").length} words and {text.length} characters.</p>
-    <p>{0.008 * text.split(" ").length} Minutes to read .</p>
+    <p>your text has {text.split(" ").filter((ele) => {return ele.length !== 0}).length} words and {text.length} characters.</p>
+    <p>{0.008 * text.split(" ").filter((ele) => {return ele.length !== 0}).length} Minutes to read .</p>
     <h2>Preview</h2>
     <p>{text.length > 0 ? text : "Enter the text you want to preview "}</p>
     

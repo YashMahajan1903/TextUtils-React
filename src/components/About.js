@@ -1,30 +1,13 @@
-import React,{ useState } from 'react'
+import React from 'react'
 
-export default function About() {
+export default function About(props) {
 
-  const [myStyle , setStyle] = useState({
-    color : 'black',
-    backgroundColor : 'white',
-    border : '2px solid black'
-  })
+ let myStyle = {
+  color : props.mode === 'dark'? 'white':'black',
+  backgroundColor : props.mode === 'dark'? '#5a5d60ff': 'white'
+ }
 
-  const[text , setText] = useState('Enable Dark mode')
   
-  const toggleBtn = () => {
-  if (myStyle.backgroundColor === 'white') {
-    setStyle({
-      color: 'white',
-      backgroundColor: 'black',
-    });
-    setText('Enable Light Mode');
-  } else {
-    setStyle({
-      color: 'black',
-      backgroundColor: 'white',
-    });
-    setText('Enable Dark Mode');
-  }
-};
 
 
   return (
@@ -33,43 +16,42 @@ export default function About() {
   <div className="accordion-item">
     <h2 className="accordion-header">
       <button className="accordion-button" style={myStyle} type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-        Accordion Item #1
+        About Textutils
       </button>
     </h2>
     <div id="collapseOne" className="accordion-collapse collapse show" data-bs-parent="#accordionExample">
       <div className="accordion-body" style={myStyle}>
-        <strong>This is the first item’s accordion body.</strong> It is shown by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It’s also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
+        <strong>TextUtils</strong>  TextUtils is a simple and powerful text utility web application built to help users analyze and transform text quickly and efficiently. It provides essential tools such as converting text to uppercase or lowercase, removing extra spaces, copying text, and counting words and characters.
+
+This app is especially useful for students, developers, writers, and professionals who work with text on a daily basis. TextUtils is designed with a clean user interface, fast performance, and support for light and dark modes to ensure a comfortable user experience.
+
+Our goal is to make text manipulation easy, fast, and accessible for everyone.
       </div>
     </div>
   </div>
   <div className="accordion-item">
     <h2 className="accordion-header">
       <button className="accordion-button collapsed" style={myStyle} type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-        Accordion Item #2
+        Technologies Used
       </button>
     </h2>
     <div id="collapseTwo" className="accordion-collapse collapse" data-bs-parent="#accordionExample">
       <div className="accordion-body" style={myStyle}>
-        <strong>This is the second item’s accordion body.</strong> It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It’s also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
-      </div>
-    </div>
-  </div>
-  <div className="accordion-item">
-    <h2 className="accordion-header">
-      <button className="accordion-button collapsed" style={myStyle} type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
-        Accordion Item #3
-      </button>
-    </h2>
-    <div id="collapseThree" className="accordion-collapse collapse" data-bs-parent="#accordionExample">
-      <div className="accordion-body" style={myStyle}>
-        <strong>This is the third item’s accordion body.</strong> It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It’s also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
+    The TextUtils application is built using modern and reliable web technologies to ensure speed, responsiveness, and a smooth user experience.
+
+HTML5
+Used to structure the web application and organize content in a clean and semantic way.
+
+Bootstrap
+Provides responsive design, pre-built components, and styling to create a visually appealing and mobile-friendly user interface.
+
+ReactJS
+A powerful JavaScript library used to build dynamic and reusable UI components, manage application state efficiently, and deliver fast performance.
       </div>
     </div>
   </div>
 </div>
-<div className="container my-3">
-    <button className="btn btn-primary" onClick={toggleBtn} type='button'>{text}</button>
-</div>
+
     </div>
   )
 }
